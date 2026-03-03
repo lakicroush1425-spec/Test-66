@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Long Life bd.com</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f8fb;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .header-logo {
+            text-align: center;
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header-logo img {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .company-name {
+            color: #557b97;
+            font-weight: 600;
+            font-size: 20px;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        .action-icons {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .icon-circle {
+            width: 45px;
+            height: 45px;
+            background: #fff;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #557b97;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .method-title {
+            background-color: #0056b3;
+            color: white;
+            width: 90%;
+            max-width: 400px;
+            padding: 12px;
+            text-align: center;
+            border-radius: 8px;
+            margin: 30px 0 15px 0;
+            font-weight: 500;
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            width: 90%;
+            max-width: 400px;
+            padding-bottom: 120px;
+        }
+
+        .payment-card {
+            background: white;
+            border-radius: 15px;
+            padding: 5px 10px;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            height: 85px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        /* প্রিমিয়াম সিলেক্টেড স্টাইল */
+        .payment-card.selected {
+            border-color: #0056b3;
+            transform: scale(1.05);
+            background: #f0f7ff;
+            box-shadow: 0 8px 20px rgba(0, 86, 179, 0.2);
+            animation: pulse-border 1.5s infinite;
+        }
+
+        @keyframes pulse-border {
+            0% { box-shadow: 0 0 0 0 rgba(0, 86, 179, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 86, 179, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 86, 179, 0); }
+        }
+
+        /* প্রিমিয়াম ব্যাজ (Tick Mark) */
+       .premium-badge {
+    position: absolute;
+    top: -12px;         /* একটু বেশি উপরে তুলে দিলাম */
+    right: -12px;        /* বাম দিকে একটু বাইরে বের করে দিলাম */
+    background: #28a745; 
+    color: white;
+    width: 28px;        /* সাইজ একটু বাড়ালাম যাতে আইকন স্পষ্ট হয় */
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 3px solid #fff; /* সাদা বর্ডারটি আরও মোটা করলাম যাতে ব্যাকগ্রাউন্ড থেকে আলাদা লাগে */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* শ্যাডো বাড়ালাম যাতে ভেসে ওঠে */
+    
+    transform: scale(0); 
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    visibility: hidden;
+    opacity: 0;
+    z-index: 99; /* যেন সবকিছুর উপরে থাকে */
+}
+
+/* কার্ড সিলেক্ট হলে ব্যাজ দেখানোর জন্য */
+.payment-card.selected .premium-badge {
+    visibility: visible;
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* কার্ডের ওভারফ্লো ঠিক করা */
+.payment-grid {
+    padding: 20px; /* গ্রিডের চারপাশে স্পেস দিলাম যাতে ব্যাজ কেটে না যায় */
+}
+
+.payment-card {
+    overflow: visible !important; /* এটি খুবই গুরুত্বপূর্ণ, যেন ব্যাজ কেটে না যায় */
+}
+
+	/* যখন কার্ডটি সিলেক্ট হবে তখন ব্যাজটি বড় হয়ে দেখা দিবে */
+	.payment-card.selected .premium-badge {
+    visibility: visible;
+    opacity: 1;
+    transform: scale(1); /* পপ-আপ হয়ে বড় হবে */
+	}
+
+        .premium-badge i {
+            transform: rotate(-45deg);
+            font-size: 10px;
+            margin-bottom: 4px;
+            margin-right: 4px;
+        }
+
+        .payment-card img {
+            max-width: 100%;
+            max-height: 70px;
+            object-fit: contain;
+        }
+
+        .personal-tag {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #e3f2fd;
+            color: #007bff;
+            font-size: 9px;
+            padding: 2px 8px;
+            border-bottom-left-radius: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .footer-pay {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: #0056b3;
+            padding: 20px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            color: #fff;
+            border-top-left-radius: 25px;
+            border-top-right-radius: 25px;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+/* Modal Styles */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 1000; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #d10000; /* Nagad Red */
+    color: white;
+    width: 90%;
+    max-width: 400px;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    position: relative;
+}
+
+.modal-content h3 { margin-bottom: 20px; font-weight: 500; }
+
+.txn-input {
+    width: 80%;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 8px;
+    border: none;
+    text-align: center;
+    font-size: 16px;
+}
+
+.instruction-list {
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.instruction-list li {
+    margin-bottom: 10px;
+    list-style: disc;
+    margin-left: 20px;
+}
+
+.copy-btn {
+    background: #fff;
+    color: #000;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.verify-btn {
+    background: #fff;
+    color: #d10000;
+    padding: 12px 40px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+}
+/* কপি সাকসেস মেসেজ (Toast) স্টাইল */
+.copy-toast {
+    position: fixed;
+    top: -60px; /* শুরুতে স্ক্রিনের একদম বাইরে থাকবে */
+    left: 50%;
+    transform: translateX(-50%);
+    background: #28a745;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-size: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 9999; /* যেন সবকিছুর উপরে থাকে */
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); /* বাউন্সি এনিমেশন */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+/* যখন 'show' ক্লাস যোগ হবে তখন নিচে নামবে */
+.copy-toast.show {
+    top: 30px; /* স্ক্রিনের ওপর থেকে ৩০ পিক্সেল নিচে নামবে */
+}
+
+/* Success Overlay Style */
+.payment-success-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    z-index: 9999;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    background: #28a745;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    margin-bottom: 20px;
+    animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.success-title {
+    color: #333;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.success-msg {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.done-btn {
+    background: #0056b3;
+    color: white;
+    padding: 12px 40px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+@keyframes scaleIn {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+}
+
+.bkash-bg {
+    background-color: #d12053 !important; /* bKash Pink */
+}
+
+.bkash-color {
+    color: #d12053 !important;
+}
+
+    </style>
+</head>
+<body>
+
+<div id="copyToast" class="copy-toast">
+    <i class="fa-solid fa-circle-check"></i> নম্বরটি কপি হয়েছে!
+</div>
+
+    <div class="header-logo">
+        <img src="https://image2url.com/r2/default/images/1772421613174-186a53db-699e-4e25-a3a2-feb45233df87.png" alt="Logo">
+        <div class="company-name">LONG LIFE PAYMENT B.D</div>
+    </div>
+
+    <div class="action-icons">
+        <div class="icon-circle"><i class="fa-solid fa-headset"></i></div>
+        <div class="icon-circle"><i class="fa-solid fa-info"></i></div>
+    </div>
+
+    <div class="method-title">Mobile Banking</div>
+
+    <div class="payment-grid">
+        <div class="payment-card" onclick="selectMethod(this)">
+            <div class="premium-badge"><i class="fa-solid fa-check"></i></div>
+            <span class="personal-tag">PERSONAL</span>
+            <img src="https://image2url.com/r2/default/images/1772427051286-305d570e-cb97-4c98-b1eb-d64bf691bef6.jpeg" alt="bKash">
+        </div>
+
+        <div class="payment-card" onclick="selectMethod(this)">
+            <div class="premium-badge"><i class="fa-solid fa-check"></i></div>
+            <span class="personal-tag">PERSONAL</span>
+            <img src="https://image2url.com/r2/default/images/1772422562773-fe6ba7fd-d6e2-4f50-a14e-738abac997bf.png" alt="Nagad">
+        </div>
+
+        <div class="payment-card" onclick="selectMethod(this)">
+            <div class="premium-badge"><i class="fa-solid fa-check"></i></div>
+            <span class="personal-tag">PERSONAL</span>
+            <img src="https://image2url.com/r2/default/images/1772427467684-b71ca240-600c-4f38-983b-6d015c84954b.jpg" alt="Rocket">
+        </div>
+	
+		<div class="premium-badge">
+    <i class="fa-solid fa-check"></i>
+	</div>
+
+        <div class="payment-card" onclick="selectMethod(this)">
+            <div class="premium-badge"><i class="fa-solid fa-check"></i></div>
+            <span class="personal-tag">PERSONAL</span>
+            <img src="https://image2url.com/r2/default/images/1772427513989-076a92df-bdfa-46ef-866a-a4b037b4d3d8.png" alt="Upay">
+        </div>
+    </div>
+
+    <div class="footer-pay" onclick="handlePayment()">
+    Pay ৳50.00
+</div>
+
+<div id="nagadModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeNagad()">&times;</span>
+        <h3>ট্রানজেকশন আইডি দিন</h3>
+        
+        <input type="text" class="txn-input" placeholder="ট্রানজেকশন আইডি দিন">
+
+        <ul class="instruction-list">
+            <li>*167# ডায়াল করে আপনার NAGAD মোবাইল মেনুতে যান অথবা NAGAD অ্যাপে যান।</li>
+            <li>"Send Money" -এ ক্লিক করুন।</li>
+            <li>প্রাপক নম্বর হিসেবে এই নম্বরটি লিখুন: <br>
+    <strong id="payNumber">01333510199</strong> 
+    <span class="copy-btn" onclick="copyNumber()">
+        <i class="fa-regular fa-copy"></i> Copy
+    </span>
+</li>
+            <li>টাকার পরিমাণ: ৳50.00</li>
+            <li>নিশ্চিত করতে এখন আপনার NAGAD পিন লিখুন।</li>
+            <li>সবকিছু ঠিক থাকলে একটি নিশ্চিতকরণ বার্তা পাবেন।</li>
+            <li>এখন উপরের বক্সে Transaction ID দিন এবং নিচের VERIFY বাটনে ক্লিক করুন।</li>
+        </ul>
+
+        <button class="verify-btn" onclick="verifyPayment()">VERIFY</button>
+    </div>
+</div>
+
+<div id="bkashModal" class="modal">
+    <div class="modal-content bkash-bg">
+        <span class="close-modal" onclick="closeModal('bkashModal')">&times;</span>
+        <h3>ট্রানজেকশন আইডি দিন</h3>
+        
+        <input type="text" class="txn-input" placeholder="ট্রানজেকশন আইডি দিন">
+
+        <ul class="instruction-list">
+            <li>*247# ডায়াল করে আপনার BKASH মোবাইল মেনুতে যান অথবা BKASH অ্যাপে যান।</li>
+            <li>"Send Money" -এ ক্লিক করুন।</li>
+            <li>প্রাপক নম্বর হিসেবে এই নম্বরটি লিখুন: <br>
+                <strong id="bkashNumber">01333510199</strong> 
+                <span class="copy-btn" onclick="copyNumber('bkashNumber')">
+                    <i class="fa-regular fa-copy"></i> Copy
+                </span>
+            </li>
+            <li>টাকার পরিমাণ: ৳50.00</li>
+            <li>নিশ্চিত করতে এখন আপনার BKASH পিন লিখুন।</li>
+            <li>সবকিছু ঠিক থাকলে একটি নিশ্চিতকরণ বার্তা পাবেন।</li>
+            <li>এখন উপরের বক্সে Transaction ID দিন এবং নিচের VERIFY বাটনে ক্লিক করুন।</li>
+        </ul>
+
+        <button class="verify-btn bkash-color" onclick="verifyPayment('bkashModal')">VERIFY</button>
+    </div>
+</div>
+
+<div id="successOverlay" class="payment-success-overlay">
+    <div class="success-icon">
+        <i class="fa-solid fa-check"></i>
+    </div>
+    <div class="success-title">পেমেন্ট সফল হয়েছে!</div>
+    <div class="success-msg">আপনার ট্রানজেকশনটি যাচাই করা হচ্ছে। <br> কিছুক্ষণের মধ্যেই আপনার একাউন্টে ব্যালেন্স যোগ হবে।</div>
+    <button class="done-btn" onclick="location.reload()">ঠিক আছে</button>
+</div>
+
+    <script>
+       let selectedMethodName = ""; // সিলেক্ট করা মেথড জমা রাখার জন্য
+
+function selectMethod(element) {
+    // সব কার্ড থেকে 'selected' ক্লাস সরানো
+    const cards = document.querySelectorAll('.payment-card');
+    cards.forEach(card => card.classList.remove('selected'));
+    
+    // বর্তমান কার্ড সিলেক্ট করা
+    element.classList.add('selected');
+    
+    // কোন মেথড সিলেক্ট হয়েছে তার নাম (Alt Text) সেভ করা
+    selectedMethodName = element.querySelector('img').alt;
+}
+
+function handlePayment() {
+    if (selectedMethodName === "") {
+        alert("দয়া করে একটি পেমেন্ট মেথড সিলেক্ট করুন।");
+        return;
+    }
+
+    // যদি Nagad সিলেক্ট করা থাকে তবে মোডাল দেখাবে
+    if (selectedMethodName === "Nagad") {
+        document.getElementById('nagadModal').style.display = 'flex';
+    } else {
+        alert(selectedMethodName + " পেমেন্ট এখনো সেট করা হয়নি।");
+    }
+}
+
+function closeNagad() {
+    document.getElementById('nagadModal').style.display = 'none';
+}
+
+// মোডালের বাইরে ক্লিক করলে বন্ধ হবে
+window.onclick = function(event) {
+    let modal = document.getElementById('nagadModal');
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+
+function copyNumber() {
+    // নম্বরটি সিলেক্ট করা
+    const numberText = document.getElementById('payNumber').innerText;
+    
+    // ক্লিপবোর্ডে কপি করা
+    navigator.clipboard.writeText(numberText).then(() => {
+        
+        // ১. নম্বরটিতে একটি ছোট হাইলাইট এনিমেশন দেয়া
+        const numEl = document.getElementById('payNumber');
+        numEl.classList.add('text-highlight');
+        setTimeout(() => numEl.classList.remove('text-highlight'), 500);
+
+        // ২. উপরের মেসেজ (Toast) দেখানো
+        const toast = document.getElementById('copyToast');
+        toast.classList.add('show');
+
+        // ৩. ২ সেকেন্ড পর মেসেজটি সরিয়ে ফেলা
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2000);
+        
+    }).catch(err => {
+        console.error('কপি করতে সমস্যা হয়েছে: ', err);
+    });
+}
+
+function verifyPayment() {
+    // এখানে আপনি চাইলে ইনপুট বক্স খালি কি না তা চেক করতে পারেন
+    const txnInput = document.querySelector('.txn-input').value;
+    
+    if (txnInput.length < 5) {
+        alert("দয়া করে সঠিক ট্রানজেকশন আইডি দিন।");
+        return;
+    }
+
+    // নগদের নির্দেশনার মোডালটি বন্ধ করা
+    document.getElementById('nagadModal').style.display = 'none';
+
+    // সাকসেস মেসেজটি দেখানো
+    const successOverlay = document.getElementById('successOverlay');
+    successOverlay.style.display = 'flex';
+}
+
+</script>
+
+
+</body>
+</html>
